@@ -23,7 +23,9 @@ describe("deployment", () => {
     expect(existsSync(new URL("../Dockerfile", import.meta.url))).toBe(false);
     expect(v.rewrites).toEqual([{ source: "/(.*)", destination: "/api" }]);
     expect(readFileSync(new URL("../api/index.mjs", import.meta.url), "utf8")).toContain('export { default } from "../dist/handler.mjs"');
-    expect(readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8")).toContain("Disallow: /");
+    // Search engines may read the landing page and its files; everything else stays closed.
+    const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+    expect(robots).toEqual(["User-agent: *", "Allow: /$", "Allow: /?lang=", "Allow: /static/", "Allow: /captions/", "Disallow: /"]);
     expect(v.crons).toEqual([{ path: "/api/cron/tick", schedule: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }]);
   });
 
