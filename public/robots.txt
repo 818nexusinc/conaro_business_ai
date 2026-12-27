@@ -1,2 +1,8 @@
+# Only the public landing page may be read. The control centre, sign-in,
+# admin and API stay closed.
 User-agent: *
+Allow: /$
+Allow: /?lang=
+Allow: /static/
+Allow: /captions/
 Disallow: /

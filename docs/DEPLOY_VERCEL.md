@@ -7,7 +7,7 @@ Project: https://vercel.com/818nexus/conaro_business_ai (connected to `818nexusi
 | Piece | On Vercel |
 |---|---|
 | Control centre and the signed link endpoints | One Vercel Function, `api/index.mjs`, which re-exports `dist/handler.mjs`. `npm run build` (the build command in `vercel.json`) bundles that file. `vercel.json` rewrites every path to the function. The bundle reads no files at runtime: the SQL migrations and the stylesheet are embedded. |
-| Static files | Only `public/robots.txt` (asks search engines not to index the control centre). `outputDirectory` is `public`, so no repository file is ever served as a static file. |
+| Static files | Only `public/robots.txt` (search engines may read the landing page only; the control centre, sign-in, admin and API stay closed). `outputDirectory` is `public`, so no repository file is ever served as a static file. |
 | Database migrations | Applied automatically when an instance starts (serialised with a database lock). |
 | The agents' cycle | No background loop: **Vercel Cron** calls `GET /api/cron/tick` (in `vercel.json`) with `Authorization: Bearer $CRON_SECRET`. A database lease stops overlapping cycles; every step is idempotent, so a repeated or missed call is safe. |
 | Data | A hosted PostgreSQL in `DATABASE_URL`. The embedded database is refused on Vercel, because nothing on a function's disk persists. |
